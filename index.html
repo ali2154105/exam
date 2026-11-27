@@ -1,0 +1,2484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبارات مبادئ الإحصاء — بنك الأسئلة الشامل (أول 55 صفحة)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-light: #dbeafe;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #1e293b;
+      --surface-alt: #0f172a;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-light: #1e3a8a;
+      --border: #334155;
+      --success: #4ade80;
+      --success-bg: rgba(22, 101, 52, 0.28);
+      --success-border: #166534;
+      --danger: #f87171;
+      --danger-bg: rgba(153, 27, 27, 0.28);
+      --danger-border: #991b1b;
+      --warning: #fbbf24;
+      --warning-bg: rgba(146, 64, 14, 0.28);
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.7;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    mjx-container {
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-success {
+      background: #16a34a;
+      color: #fff;
+    }
+    .btn-success:hover {
+      background: #15803d;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: #fff;
+    }
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: 1.7rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    /* Setup Grid */
+    .setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    select {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      outline: none;
+      width: 100%;
+    }
+    select:focus {
+      border-color: var(--primary);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-box .num {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .stat-box .lbl {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Exam Top Bar */
+    .exam-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 22px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #1d4ed8, #0ea5e9);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Question Display */
+    .q-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .q-page {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .q-text {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      line-height: 1.8;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.18);
+    }
+
+    .opt-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .opt-letter {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+    }
+
+    /* Question Palette */
+    .palette-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .palette-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pal-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .pal-btn.answered {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pal-btn.current {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Results Screen */
+    .score-banner {
+      text-align: center;
+      padding: 24px;
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 6px solid var(--primary);
+      background: var(--surface);
+    }
+
+    .score-circle .pct {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .score-circle .frac {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .review-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .review-item {
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+    }
+
+    .review-item.is-correct {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+    }
+
+    .review-item.is-wrong {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .status-badge.correct {
+      background: #16a34a;
+      color: #fff;
+    }
+
+    .status-badge.wrong {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .review-q {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .review-ans-row {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    /* Solution Box — Shown ONLY for wrong answers */
+    .solution-box {
+      margin-top: 14px;
+      background: var(--surface);
+      border-right: 5px solid #dc2626;
+      border-radius: 10px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .solution-box-title {
+      font-weight: 800;
+      color: var(--danger);
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .solution-box-body {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .container { padding: 12px 12px 48px; }
+      header { padding: 14px 16px; }
+      .brand-icon { width: 42px; height: 42px; font-size: 20px; }
+      .brand h1 { font-size: 1.1rem; }
+      .card { padding: 18px 16px; }
+      .hero-title { font-size: 1.35rem; }
+      .q-text { font-size: 1.05rem; }
+      .option-btn { padding: 12px 14px; font-size: 0.95rem; }
+      .nav-controls { flex-direction: column; align-items: stretch; }
+      .nav-controls > div { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+      .nav-controls .btn-success { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">∑</div>
+        <div>
+          <h1>اختبارات مبادئ الإحصاء</h1>
+          <p>بنك أسئلة تفاعلي شامل لأول 55 صفحة</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-outline" id="themeBtn" onclick="toggleTheme()">🌙 الوضع الليلي</button>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: HOME / SETUP -->
+    <section id="homeScreen" class="card">
+      <span class="hero-badge">تغطية شاملة من الصفحة 1 إلى الصفحة 55</span>
+      <h2 class="hero-title">اختبر نفسك في مبادئ الإحصاء بأسئلة متجددة</h2>
+      <p class="hero-desc">
+        يحتوي البنك على <strong>100 سؤال</strong> متنوع يغطي المفاهيم الأساسية، مصادر وطرق جمع البيانات، العرض البياني والجدولي وتطبيقات Excel، ومقاييس النزعة المركزية (الوسط الحسابي، الوسيط، المنوال، والعلاقة بينها).
+        في كل محاولة يتم خلط الأسئلة وخلط ترتيب الخيارات (أ، ب، ج، د) عشوائياً، وعند الانتهاء يظهر لك الصح والخطأ مع <strong>شرح طريقة الحل للأسئلة الخاطئة فقط</strong>.
+      </p>
+
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="num" id="totalBankCount">100</div>
+          <div class="lbl">إجمالي أسئلة البنك</div>
+        </div>
+        <div class="stat-box">
+          <div class="num" id="seenCount">0</div>
+          <div class="lbl">أسئلة تدربت عليها</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">1 - 55</div>
+          <div class="lbl">نطاق الصفحات المغطاة</div>
+        </div>
+      </div>
+
+      <div class="setup-grid">
+        <div class="form-group">
+          <label for="chapterSelect">نطاق الاختبار (الفصل):</label>
+          <select id="chapterSelect">
+            <option value="all">جميع الفصول (من ص 1 إلى ص 55) — شامل</option>
+            <option value="الفصل الأول: مفاهيم أساسية">الفصل الأول: مفاهيم أساسية لعلم الإحصاء (ص 2 - 3)</option>
+            <option value="الفصل الثاني: البيانات والعرض البياني والجدولي">الفصل الثاني: البيانات والعرض البياني والجدولي والإكسل (ص 4 - 31)</option>
+            <option value="الفصل الثالث: مقاييس النزعة المركزية">الفصل الثالث: مقاييس النزعة المركزية - الوسط والوسيط والمنوال (ص 31 - 55)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="countSelect">عدد الأسئلة في كل محاولة:</label>
+          <select id="countSelect">
+            <option value="15">15 سؤالاً (اختبار سريع)</option>
+            <option value="25" selected>25 سؤالاً (اختبار قياسي)</option>
+            <option value="40">40 سؤالاً (اختبار مكثف)</option>
+            <option value="60">60 سؤالاً (اختبار شامل)</option>
+            <option value="100">جميع الأسئلة المتاحة في النطاق (100 سؤال)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="timerSelect">المؤقت الزمني:</label>
+          <select id="timerSelect">
+            <option value="0" selected>بدون مؤقت (تدريب مفتوح)</option>
+            <option value="15">15 دقيقة</option>
+            <option value="30">30 دقيقة</option>
+            <option value="45">45 دقيقة</option>
+            <option value="60">60 دقيقة</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <button class="btn btn-primary" style="flex:1; min-width:220px; padding:14px; font-size:1.05rem;" onclick="startExam()">
+          🚀 ابدأ الامتحان الآن
+        </button>
+        <button class="btn btn-outline" onclick="resetSeenHistory()" title="إعادة تصفير سجل الأسئلة التي تم حلها">
+          🔄 تصفير سجل الأسئلة السابقة
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: EXAM -->
+    <section id="examScreen" class="hidden">
+      <div class="card">
+        <div class="exam-topbar">
+          <div class="pill">السؤال <span id="currentQNum">1</span> من <span id="totalQNum">25</span></div>
+          <div class="pill">تمت الإجابة: <span id="answeredCount">0</span> / <span id="totalQNum2">25</span></div>
+          <div class="pill" id="timerPill">⏱ الوقت: <span id="timerDisplay">00:00</span></div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
+
+        <div class="q-meta">
+          <span class="q-tag" id="qChapterTag">الفصل</span>
+          <span class="q-page" id="qPageTag">ص 1</span>
+        </div>
+
+        <div class="q-text" id="qText">نص السؤال يظهر هنا...</div>
+
+        <div class="options-list" id="optionsContainer"></div>
+
+        <div class="nav-controls">
+          <div style="display:flex; gap:10px;">
+            <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()">→ السابق</button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">التالي ←</button>
+          </div>
+          <button class="btn btn-success" onclick="confirmSubmit()">✓ تسليم الاختبار وعرض النتيجة</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="palette-title">خريطة الأسئلة (اضغط للانتقال السريع لأي سؤال):</div>
+        <div class="palette-grid" id="paletteGrid"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULTS -->
+    <section id="resultScreen" class="hidden">
+      <div class="card">
+        <div class="score-banner">
+          <div class="score-circle">
+            <div class="pct" id="scorePercent">0%</div>
+            <div class="frac" id="scoreFraction">0 / 0</div>
+          </div>
+          <h2 id="scoreMessage" style="margin-bottom:6px;">نتيجة الاختبار</h2>
+          <p id="scoreSubtext" style="color:var(--text-muted); margin-bottom:18px;"></p>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+            <button class="btn btn-primary" onclick="startExam()">🔁 إعادة الامتحان بأسئلة جديدة ومختلفة</button>
+            <button class="btn btn-danger hidden" id="retryWrongBtn" onclick="retryWrongQuestions()">🎯 تدرب على أخطائك فقط (<span id="wrongCountBtn">0</span>)</button>
+            <button class="btn btn-outline" onclick="goHome()">🏠 القائمة الرئيسية</button>
+          </div>
+        </div>
+
+        <div class="review-filters">
+          <h3 style="font-size:1.15rem;">مراجعة الإجابات (يظهر شرح الحل للأسئلة الخاطئة فقط):</h3>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline" id="filterAllBtn" onclick="filterReview('all')">الكل</button>
+            <button class="btn btn-outline" id="filterWrongBtn" onclick="filterReview('wrong')">الأخطاء فقط ❌</button>
+            <button class="btn btn-outline" id="filterCorrectBtn" onclick="filterReview('correct')">الصحيحة فقط ✅</button>
+          </div>
+        </div>
+
+        <div id="reviewContainer"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const QUESTION_BANK = [
+  {
+    "id": 1,
+    "chapter": "الفصل الأول: مفاهيم أساسية",
+    "page": "ص 2",
+    "q": "ما هو التعريف العلمي الدقيق لعلم الإحصاء كما ورد في المنهج؟",
+    "options": [
+      "العلم الذي يهتم بجمع وعرض البيانات الرقمية والوصفية وتصنيفها وتحليلها واستخلاص النتائج لاتخاذ القرار المناسب",
+      "العلم الذي يقتصر على دراسة المعادلات الجبرية والهندسية المجردة فقط",
+      "العلم الذي يهتم بجمع البيانات الرقمية فقط دون البيانات الوصفية أو الرسوم البيانية",
+      "العلم الذي يدرس الظواهر الطبيعية في المختبرات الكيميائية دون تحليلها"
+    ],
+    "correct": "العلم الذي يهتم بجمع وعرض البيانات الرقمية والوصفية وتصنيفها وتحليلها واستخلاص النتائج لاتخاذ القرار المناسب",
+    "explanation": "وفقاً للصفحة 2، علم الإحصاء هو العلم الذي يهتم بجمع وعرض البيانات الرقمية والوصفية لمختلف الظواهر، وتصنيفها في جداول منظمة وتمثيلها في رسوم بيانية، وتحليلها واستخلاص النتائج لاتخاذ القرار المناسب ومعرفة العلاقات بين الظواهر."
+  },
+  {
+    "id": 2,
+    "chapter": "الفصل الأول: مفاهيم أساسية",
+    "page": "ص 2",
+    "q": "أي من فروع الإحصاء يهتم بتنظيم وتلخيص وتوصيف بيانات الظاهرة وعرضها في جداول أو رسوم بيانية وحساب مقاييس النزعة المركزية والتشتت؟",
+    "options": [
+      "الإحصاء الوصفي (Descriptive Statistics)",
+      "الإحصاء الاستدلالي (Inferential Statistics)",
+      "الإحصاء التطبيقي المتقدم",
+      "نظرية الاحتمالات الاستنتاجية"
+    ],
+    "correct": "الإحصاء الوصفي (Descriptive Statistics)",
+    "explanation": "الإحصاء الوصفي (ص 2) يختص بتنظيم وتلخيص وتوصيف البيانات وعرضها في جداول أو رسوم بيانية واختزالها في مقاييس مثل النزعة المركزية والتشتت."
+  },
+  {
+    "id": 3,
+    "chapter": "الفصل الأول: مفاهيم أساسية",
+    "page": "ص 2",
+    "q": "ما هو فرع الإحصاء الذي يُعد المحور الأساسي لمنهج (مبادئ الإحصاء) المقرر دراسته؟",
+    "options": [
+      "الإحصاء الوصفي",
+      "الإحصاء الاستدلالي",
+      "الإحصاء الرياضي البحت",
+      "الإحصاء الحيوي المتقدم"
+    ],
+    "correct": "الإحصاء الوصفي",
+    "explanation": "ورد في الصفحة 2 أن الإحصاء الوصفي (Descriptive Statistics) هو محور منهجنا في دراسة مبادئ الإحصاء، بينما يُدرس الإحصاء الاستدلالي في مرحلة لاحقة."
+  },
+  {
+    "id": 4,
+    "chapter": "الفصل الأول: مفاهيم أساسية",
+    "page": "ص 2",
+    "q": "استخدام الطرق العلمية لاستخلاص تعميمات عن خواص المجتمع الكلي بناءً على خصائص العينة المأخوذة منه يُعرّف بـ:",
+    "options": [
+      "الإحصاء الاستدلالي (Inferential Statistics)",
+      "الإحصاء الوصفي (Descriptive Statistics)",
+      "التبويب التكراري البسيط",
+      "العرض البياني للبيانات"
+    ],
+    "correct": "الإحصاء الاستدلالي (Inferential Statistics)",
+    "explanation": "الإحصاء الاستدلالي (ص 2) هو استخدام الطرق العلمية في استخلاص تعميمات عن خواص المجتمع الكلي من خلال خصائص العينة المأخوذة من ذلك المجتمع."
+  },
+  {
+    "id": 5,
+    "chapter": "الفصل الأول: مفاهيم أساسية",
+    "page": "ص 3",
+    "q": "تبرز أهمية علم الإحصاء بشكل جوهري في المساعدة على اتخاذ القرار المناسب في ظل:",
+    "options": [
+      "عدم التأكد وفي ظل توفر معلومات ناقصة",
+      "اليقين التام وتوفر جميع البيانات بنسبة 100%",
+      "غياب أي بيانات رقمية أو وصفية للظاهرة",
+      "المسائل الرياضية النظرية غير المرتبطة بالواقع"
+    ],
+    "correct": "عدم التأكد وفي ظل توفر معلومات ناقصة",
+    "explanation": "في الصفحة 3 (أهمية الإحصاء): يُعد علم الإحصاء أداة مهمة في حل المشكلات اليومية والبحثية والمساعدة في اتخاذ القرار في ظل عدم التأكد وفي ظل معلومات ناقصة."
+  },
+  {
+    "id": 6,
+    "chapter": "الفصل الأول: مفاهيم أساسية",
+    "page": "ص 3",
+    "q": "أي من المجالات التالية يستخدم الإحصاء لمعرفة حجم التجارة، ومصادر القوى العاملة، ومستوى المعيشة، وتحليل سلوك المنتج والمستهلك؟",
+    "options": [
+      "مجال الاقتصاد",
+      "مجال علم النفس",
+      "مجال الأحياء",
+      "مجال الطب"
+    ],
+    "correct": "مجال الاقتصاد",
+    "explanation": "وفقاً لمجالات استخدام الإحصاء (ص 3)، يُستخدم الإحصاء في الاقتصاد لمعرفة حجم التجارة، مصادر القوى العاملة، مستوى المعيشة، سلوك المنتج والمستهلك، واختبار كفاءة الإنتاج."
+  },
+  {
+    "id": 7,
+    "chapter": "الفصل الأول: مفاهيم أساسية",
+    "page": "ص 3",
+    "q": "يُستخدم التحليل الإحصائي في (علم الاجتماع) بشكل أساسي في:",
+    "options": [
+      "وصف الهجرة الداخلية وتأثيرها على سلوك المجتمع وتحليل تكاليف المساعدات والتأمينات الاجتماعية",
+      "اختبار فعالية الأدوية الجديدة والتعرف على العلاقة بين الأمراض ومسبباتها",
+      "الأبحاث الأساسية والتجارب المعملية المتعلقة بتطوير الحياة الوراثية",
+      "قياس القدرة على التعلم والذكاء والصفات الشخصية للأفراد"
+    ],
+    "correct": "وصف الهجرة الداخلية وتأثيرها على سلوك المجتمع وتحليل تكاليف المساعدات والتأمينات الاجتماعية",
+    "explanation": "في الصفحة 3: يُستخدم الإحصاء في علم الاجتماع لوصف الهجرة الداخلية وتأثيرها على سلوك المجتمع، وتحليل تكاليف المساعدات والتأمينات الاجتماعية."
+  },
+  {
+    "id": 8,
+    "chapter": "الفصل الأول: مفاهيم أساسية",
+    "page": "ص 3",
+    "q": "في أي مجال يُستخدم الإحصاء في نظريات التربية وقياس القدرة على التعلم والذكاء والصفات الشخصية والسلوك الطبيعي وغير الطبيعي؟",
+    "options": [
+      "علم النفس",
+      "السكان",
+      "الاقتصاد",
+      "الطب"
+    ],
+    "correct": "علم النفس",
+    "explanation": "في الصفحة 3: يختص علم النفس باستخدام الإحصاء في نظريات التربية والمشاكل المتعلقة بقياس القدرة على التعلم والذكاء والصفات الشخصية والسلوك."
+  },
+  {
+    "id": 9,
+    "chapter": "الفصل الأول: مفاهيم أساسية",
+    "page": "ص 3",
+    "q": "يُستخدم الإحصاء في مجال (التعليم) من أجل:",
+    "options": [
+      "وضع خطط التعليم الحالية والمستقبلية وتقدير احتياجاتها من القوى البشرية والمباني والمعامل والأجهزة",
+      "تحليل تكاليف التأمينات الاجتماعية والهجرة الداخلية",
+      "اختبار كفاءة الإنتاج وتأثر الأسواق بالسياسات المالية",
+      "التجارب المعملية المتعلقة بتطوير الحياة الوراثية"
+    ],
+    "correct": "وضع خطط التعليم الحالية والمستقبلية وتقدير احتياجاتها من القوى البشرية والمباني والمعامل والأجهزة",
+    "explanation": "في الصفحة 3: يُستخدم الإحصاء في التعليم لوضع خطط التعليم الحالية والمستقبلية وتقدير الاحتياجات من القوى البشرية والمباني والمعامل والأجهزة."
+  },
+  {
+    "id": 10,
+    "chapter": "الفصل الأول: مفاهيم أساسية",
+    "page": "ص 3",
+    "q": "دراسة معدل النمو السكاني ومعرفة معدلات المواليد والوفيات والخصائص المهنية للمجتمع تندرج ضمن استخدام الإحصاء في مجال:",
+    "options": [
+      "السكان",
+      "الأحياء",
+      "علم النفس",
+      "الطب"
+    ],
+    "correct": "السكان",
+    "explanation": "في الصفحة 3: يُستخدم الإحصاء في مجال السكان لدراسة تطور مجتمع السكان، معدل النمو، معدلات المواليد والوفيات، والخصائص الاجتماعية والاقتصادية والمهنية."
+  },
+  {
+    "id": 11,
+    "chapter": "الفصل الأول: مفاهيم أساسية",
+    "page": "ص 3",
+    "q": "يُستخدم الإحصاء في مجال (الأحياء) في:",
+    "options": [
+      "الأبحاث الأساسية والتجارب المعملية المتعلقة بتطوير الحياة الوراثية",
+      "تقدير احتياجات المدارس من المعامل والأجهزة",
+      "تحليل سلوك المنتج والمستهلك في الأسواق",
+      "وصف الهجرة الداخلية بين المدن"
+    ],
+    "correct": "الأبحاث الأساسية والتجارب المعملية المتعلقة بتطوير الحياة الوراثية",
+    "explanation": "في الصفحة 3: مجال الأحياء يستخدم الإحصاء في الأبحاث الأساسية والتجارب المعملية المتعلقة بتطوير الحياة الوراثية."
+  },
+  {
+    "id": 12,
+    "chapter": "الفصل الأول: مفاهيم أساسية",
+    "page": "ص 3",
+    "q": "معرفة واختبار فعالية الأدوية الجديدة والتعرف على العلاقة بين الأمراض ومسبباتها من تطبيقات الإحصاء في مجال:",
+    "options": [
+      "الطب",
+      "الاجتماع",
+      "التعليم",
+      "السكان"
+    ],
+    "correct": "الطب",
+    "explanation": "في الصفحة 3: يُستخدم الإحصاء في مجال الطب لمعرفة واختبار فعالية الأدوية الجديدة والتعرف على العلاقة بين الأمراض ومسبباتها."
+  },
+  {
+    "id": 13,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 4",
+    "q": "ما المقصود بـ (جمع البيانات) في علم الإحصاء؟",
+    "options": [
+      "الحصول على معلومات رقمية أو وصفية من ظاهرة معينة من مصدر معين خلال فترة زمنية محدودة",
+      "رسم الأعمدة البيانية والمنحنيات فقط بعد انتهاء البحث",
+      "حساب الوسط الحسابي والوسيط للبيانات المنشورة",
+      "تعميم نتائج العينة على المجتمع دون الحاجة لاستمارة"
+    ],
+    "correct": "الحصول على معلومات رقمية أو وصفية من ظاهرة معينة من مصدر معين خلال فترة زمنية محدودة",
+    "explanation": "في الصفحة 4: جمع البيانات هو الحصول على معلومات رقمية أو وصفية من ظاهرة معينة من مصدر معين خلال فترة زمنية محدودة بهدف وصف الظاهرة أو حل مشكلة وتحديد حجمها."
+  },
+  {
+    "id": 14,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 4",
+    "q": "البيانات التي يتم الحصول عليها من النشرات والتقارير السنوية أو الربع سنوية التي تنشرها الأجهزة الإحصائية في الدولة تُسمى:",
+    "options": [
+      "مصادر تاريخية",
+      "مصادر ميدانية",
+      "استمارات استبيان مباشرة",
+      "مقابلات شخصية"
+    ],
+    "correct": "مصادر تاريخية",
+    "explanation": "المصادر التاريخية (ص 4) هي البيانات والمعلومات الرقمية والوصفية التي يتم الحصول عليها من الإحصاءات والنشرات التي تنشرها الأجهزة الإحصائية والهيئات المتخصصة في الدولة."
+  },
+  {
+    "id": 15,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 4",
+    "q": "ما هي الميزة الرئيسية للاعتماد على (المصادر التاريخية) في جمع البيانات؟",
+    "options": [
+      "توفر على الباحث الجهد والمشقة والوقت الذي كان سيبذله في جمعها من الميدان",
+      "تناسب المجتمعات التي تنتشر فيها الأمية بشكل كبير",
+      "تعتمد على تصميم استمارة إحصائية جديدة لكل مفردة",
+      "لا تحتاج إلى مراجعة أو تحقق من مصدرها أبداً"
+    ],
+    "correct": "توفر على الباحث الجهد والمشقة والوقت الذي كان سيبذله في جمعها من الميدان",
+    "explanation": "في الصفحة 4: المصادر التاريخية توفر على الباحث الجهد والمشقة والوقت الذي كان سيبذله في جمع البيانات من الميدان."
+  },
+  {
+    "id": 16,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 4",
+    "q": "متى يلجأ الباحث إلى (المصادر الميدانية) وتصميم استمارة إحصائية أو استبيان؟",
+    "options": [
+      "إذا لم تتوفر البيانات المطلوبة من المصادر التاريخية",
+      "عندما تكون جميع البيانات منشورة في التقارير السنوية للدولة",
+      "فقط عند حساب الوسط الحسابي لبيانات مبوبة",
+      "عندما يريد رسم مدرج تكراري في برنامج الإكسل"
+    ],
+    "correct": "إذا لم تتوفر البيانات المطلوبة من المصادر التاريخية",
+    "explanation": "في الصفحة 4: إذا لم تتوفر البيانات من المصادر التاريخية، يلجأ الباحث إلى المصدر الأصلي لجمع البيانات ميدانياً بتصميم استمارة إحصائية أو استبيان."
+  },
+  {
+    "id": 17,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 4",
+    "q": "أي من طرق جمع البيانات الميدانية تُعد الأنسب في حالة (انتشار الأمية) بين أفراد البحث وتمكّن الباحث من التأكد من صحة البيانات؟",
+    "options": [
+      "طريقة المقابلة الشخصية",
+      "طريقة المراسلة البريدية",
+      "طريقة المراسلة عبر البريد الإلكتروني",
+      "الاعتماد على النشرات التاريخية"
+    ],
+    "correct": "طريقة المقابلة الشخصية",
+    "explanation": "في الصفحة 4: طريقة المقابلة الشخصية مناسبة في حالة انتشار الأمية بين أفراد البحث، كما تمكن الباحث من التأكد من صحة البيانات وتدوينها بنفسه."
+  },
+  {
+    "id": 18,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 4",
+    "q": "تتميز (طريقة المراسلة) عبر البريد أو الإنترنت في جمع البيانات بأنها:",
+    "options": [
+      "مناسبة في حال عدم انتشار الأمية وتتميز بانخفاض تكلفتها وسرعتها",
+      "الطريقة الوحيدة المناسبة للمجتمعات الأمية",
+      "تتطلب مقابلة كل فرد وجهاً لوجه وتدوين إجابته",
+      "أعلى تكلفة وأبطأ من المقابلة الشخصية دائماً"
+    ],
+    "correct": "مناسبة في حال عدم انتشار الأمية وتتميز بانخفاض تكلفتها وسرعتها",
+    "explanation": "في الصفحة 4: طريقة المراسلة مناسبة في حال عدم انتشار الأمية وتتميز بانخفاض تكلفتها (وعبر البريد الإلكتروني تتميز بالسرعة وانعدام التكاليف)."
+  },
+  {
+    "id": 19,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 5",
+    "q": "الأسلوب الذي يتم فيه جمع البيانات من (جميع أفراد المجتمع) تحت الدراسة ويُستخدم في التعداد السكاني كل عشر سنوات يُسمى:",
+    "options": [
+      "أسلوب الحصر الشامل",
+      "أسلوب العينة العشوائية",
+      "أسلوب التبويب النسبي",
+      "أسلوب التوزيع المتجمع"
+    ],
+    "correct": "أسلوب الحصر الشامل",
+    "explanation": "في الصفحة 5: أسلوب الحصر الشامل يتم فيه جمع البيانات من جميع أفراد المجتمع تحت الدراسة، مثل التعداد السكاني الذي يُجرى عادة كل عشر سنوات وتقوم به الأجهزة الحكومية."
+  },
+  {
+    "id": 20,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 5",
+    "q": "لماذا تقوم الأجهزة الحكومية عادة بأسلوب (الحصر الشامل) بدلاً من الأفراد والباحثين المستقلين؟",
+    "options": [
+      "لأنه يحتاج إلى تكاليف مادية وبشرية كبيرة جداً",
+      "لأنه يعتمد على جزء صغير فقط من المجتمع",
+      "لأنه لا يعطي نتائج دقيقة عن المجتمع",
+      "لأنه يُجرى يومياً في جميع المؤسسات"
+    ],
+    "correct": "لأنه يحتاج إلى تكاليف مادية وبشرية كبيرة جداً",
+    "explanation": "في الصفحة 5: يقوم بأسلوب الحصر الشامل عادة الأجهزة الحكومية لأنها تحتاج إلى تكاليف مادية وبشرية كبيرة."
+  },
+  {
+    "id": 21,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 5",
+    "q": "الأسلوب الذي يعتمد على جمع البيانات من (بعض أفراد المجتمع) المختارين بطرق معينة ليمثلوا المجتمع تمثيلاً صادقاً وتُعمم نتائجهم يُسمى:",
+    "options": [
+      "أسلوب العينة",
+      "أسلوب الحصر الشامل",
+      "أسلوب المصادر التاريخية",
+      "أسلوب التعداد العام"
+    ],
+    "correct": "أسلوب العينة",
+    "explanation": "في الصفحة 5: أسلوب العينة يعتمد على جمع البيانات من بعض أفراد المجتمع بحيث يتم اختيارهم بطرق معينة ليمثلوا المجتمع تمثيلاً صادقاً، ومن بيانات العينة تُعمم النتائج على المجتمع."
+  },
+  {
+    "id": 22,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 5",
+    "q": "عند رسم (الأعمدة البيانية البسيطة) لتمثيل تطور ظاهرة عبر السنوات، يُوضع الزمن (السنوات) عادة على:",
+    "options": [
+      "المحور الأفقي",
+      "المحور الرأسي",
+      "قمة كل عمود",
+      "خارج الرسم البياني"
+    ],
+    "correct": "المحور الأفقي",
+    "explanation": "في الصفحة 5: عند رسم الأعمدة البيانية البسيطة، يُوضع الزمن (السنوات) عادة على المحور الأفقي، وتُوضع قيمة الظاهرة على المحور الرأسي مع تساوي المسافات بين الأعمدة."
+  },
+  {
+    "id": 23,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 6",
+    "q": "الرسم البياني الذي يتكون من (عمودين متلاصقين) يمثلان قيم ظاهرتين للمقارنة بينهما (مثل عدد الطلاب وعدد الطالبات) يُسمى:",
+    "options": [
+      "الأعمدة البيانية المزدوجة",
+      "الأعمدة البيانية البسيطة",
+      "الأعمدة البيانية المجزأة",
+      "المدرج التكراري"
+    ],
+    "correct": "الأعمدة البيانية المزدوجة",
+    "explanation": "في الصفحة 6: الأعمدة البيانية المزدوجة عبارة عن عمودين متلاصقين يمثلان قيم ظاهرتين للمقارنة بينهما عبر عدة سنوات أو لخواص مختلفة، ويُفرق بينهما بالتظليل أو الألوان."
+  },
+  {
+    "id": 24,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 7",
+    "q": "الرسم البياني الذي يتم فيه رسم (عمود واحد) على المحور الأفقي وتقسيمه إلى جزأين بحيث يمثل كل جزء قيمة للظاهرة يُسمى:",
+    "options": [
+      "الأعمدة البيانية المجزأة",
+      "الأعمدة البيانية المزدوجة",
+      "المضلع التكراري",
+      "المنحنى المتجمع الصاعد"
+    ],
+    "correct": "الأعمدة البيانية المجزأة",
+    "explanation": "في الصفحة 7: الأعمدة البيانية المجزأة هي رسم عمود واحد على المحور الأفقي وتقسيمه إلى جزأين، كل جزء يمثل قيمة للظاهرة مع تظليل أحد الأجزاء."
+  },
+  {
+    "id": 25,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 9",
+    "q": "أي مما يلي يُعد من (سلبيات) عرض البيانات بالرسوم البيانية؟",
+    "options": [
+      "التضحية بدقة وتفاصيل البيانات لأنها تختزل البيانات وتوضح الاتجاه العام فقط",
+      "تقديم فكرة سهلة وواضحة عن اتجاه الظاهرة",
+      "توفير الوقت والجهد للقارئ لاستنباط خصائص الظاهرة",
+      "شد انتباه القارئ عند جودة التصميم"
+    ],
+    "correct": "التضحية بدقة وتفاصيل البيانات لأنها تختزل البيانات وتوضح الاتجاه العام فقط",
+    "explanation": "في الصفحة 9: من سلبيات الرسوم البيانية التضحية بدقة وتفاصيل البيانات لأنها تختزلها، كما أن بعض الرسوم تصبح معقدة إذا اشتملت على بيانات مختلفة."
+  },
+  {
+    "id": 26,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 9",
+    "q": "البيانات التي يتم تنظيمها وتقسيمها إلى فئات أو مجموعات في جدول تكراري تُسمى:",
+    "options": [
+      "بيانات مبوبة",
+      "بيانات غير مبوبة",
+      "بيانات خام غير مصنفة",
+      "بيانات عشوائية"
+    ],
+    "correct": "بيانات مبوبة",
+    "explanation": "في الصفحة 9: الجدول الذي يحتوي على فئات وتكرارات يُسمى جدولاً تكرارياً، ويُطلق على البيانات المنظمة بداخله (بيانات مبوبة) بخلاف البيانات غير المبوبة."
+  },
+  {
+    "id": 27,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 9",
+    "q": "الحالة الاجتماعية للفرد (عازب، متزوج، مطلق، أرمل) والمستوى التعليمي (ابتدائي، متوسط، ثانوي، جامعي) تُصنف ضمن:",
+    "options": [
+      "البيانات الوصفية (النوعية)",
+      "البيانات الكمية المتصلة",
+      "البيانات الكمية المنفصلة",
+      "البيانات الزمنية الرقمية"
+    ],
+    "correct": "البيانات الوصفية (النوعية)",
+    "explanation": "في الصفحة 9: البيانات الوصفية (النوعية) هي البيانات التي لا تأخذ أرقاماً عددية بل تكون كلها أوصافاً تصف الظاهرة، مثل الحالة الاجتماعية والحالة التعليمية."
+  },
+  {
+    "id": 28,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 10",
+    "q": "عند تفريغ البيانات الوصفية في جدول تكراري باستخدام عمود العلامات (الحزم)، كيف تُسجل العلامة الخامسة؟",
+    "options": [
+      "توضع على شكل خط مائل يقطع العلامات الأربع السابقة لتكوين حزمة من 5",
+      "توضع في صف جديد مستقل",
+      "تُكتب كرقم (5) مباشرة في عمود العلامات",
+      "تُحذف العلامات الأربع السابقة"
+    ],
+    "correct": "توضع على شكل خط مائل يقطع العلامات الأربع السابقة لتكوين حزمة من 5",
+    "explanation": "في الصفحة 10: نضع شرطة (|) لكل مفردة، وعند اكتمال خمس علامات توضع العلامة الخامسة على شكل خط مائل ونحصل على ما يُسمى بالحزمة، ثم يُحذف عمود العلامات بعد تفريغ الأرقام."
+  },
+  {
+    "id": 29,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 11",
+    "q": "البيانات الرقمية التي يمكن أن تأخذ أي قيمة سواء عدداً صحيحاً أو كسوراً عشرية (مثل الأوزان 3.75 كجم والأطوال 1.70 م) تُسمى:",
+    "options": [
+      "بيانات كمية متصلة (مستمرة)",
+      "بيانات كمية منفصلة (غير مستمرة)",
+      "بيانات وصفية اسمية",
+      "بيانات وصفية ترتيبية"
+    ],
+    "correct": "بيانات كمية متصلة (مستمرة)",
+    "explanation": "في الصفحة 11: البيانات الكمية المتصلة (المستمرة) هي التي يمكن أن تأخذ أي قيمة سواء عدداً صحيحاً أو كسوراً عشرية مثل الأوزان والدخول النقدية والأطوال."
+  },
+  {
+    "id": 30,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 11",
+    "q": "عدد أفراد الأسرة (مثل 4 أفراد) وعدد طلاب الفصل الدراسي (مثل 20 طالباً) تُعد أمثلة على:",
+    "options": [
+      "البيانات الكمية المنفصلة (غير المستمرة)",
+      "البيانات الكمية المتصلة (المستمرة)",
+      "البيانات الوصفية",
+      "البيانات الكسرية"
+    ],
+    "correct": "البيانات الكمية المنفصلة (غير المستمرة)",
+    "explanation": "في الصفحة 11: البيانات الكمية المنفصلة (غير المستمرة) هي المتغيرات التي لا يمكن أن تأخذ قيماً كسرية وإنما تأخذ أرقاماً صحيحة فقط مثل عدد أفراد الأسرة أو عدد الطلاب."
+  },
+  {
+    "id": 31,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 11",
+    "q": "عند تبويب البيانات الكمية في جدول تكراري، كيف يتم حساب (المدى المطلق) للبيانات؟",
+    "options": [
+      "أكبر قيمة - أصغر قيمة",
+      "أكبر قيمة + أصغر قيمة",
+      "(أكبر قيمة + أصغر قيمة) ÷ 2",
+      "مجموع القيم ÷ عددها"
+    ],
+    "correct": "أكبر قيمة - أصغر قيمة",
+    "explanation": "في الصفحة 11: الخطوة الأولى لتبويب البيانات الرقمية هي حساب المدى المطلق للبيانات بطرح أصغر قيمة من أكبر قيمة (أكبر قيمة - أصغر قيمة)."
+  },
+  {
+    "id": 32,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 11",
+    "q": "ما هو القانون الصحيح لتحديد (عدد الفئات) عند تبويب البيانات الرقمية، وما النطاق المفضل لعددها؟",
+    "options": [
+      "عدد الفئات = المدى ÷ طول الفئة (ويُراعى أن يكون بين 5 و 15 فئة)",
+      "عدد الفئات = المدى × طول الفئة (ويُراعى أن يكون بين 2 و 4 فئات)",
+      "عدد الفئات = أكبر قيمة ÷ أصغر قيمة (ويُراعى أن يكون أكبر من 30)",
+      "عدد الفئات = مجموع التكرارات ÷ المدى"
+    ],
+    "correct": "عدد الفئات = المدى ÷ طول الفئة (ويُراعى أن يكون بين 5 و 15 فئة)",
+    "explanation": "في الصفحة 11: تحديد عدد الفئات يتم بقسمة المدى على طول الفئة، مع مراعاة أن يكون عدد الفئات بين 5 و 15 فئة."
+  },
+  {
+    "id": 33,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 12",
+    "q": "إذا كانت أكبر قيمة لأعمار 30 مريضاً هي 79 سنة وأصغر قيمة هي 12 سنة، واخترنا طول الفئة = 10 سنوات، فكم يبلغ المدى وعدد الفئات التقريبي؟",
+    "options": [
+      "المدى = 67 سنة، وعدد الفئات = 7 فئات",
+      "المدى = 91 سنة، وعدد الفئات = 9 فئات",
+      "المدى = 67 سنة، وعدد الفئات = 10 فئات",
+      "المدى = 57 سنة، وعدد الفئات = 6 فئات"
+    ],
+    "correct": "المدى = 67 سنة، وعدد الفئات = 7 فئات",
+    "explanation": "في مثال (5) صفحة 12: المدى المطلق = 79 - 12 = 67 سنة. وبقسمة المدى على طول الفئة (10): 67 ÷ 10 = 6.7 وتُقرب إلى 7 فئات متساوية."
+  },
+  {
+    "id": 34,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 14 - 15",
+    "q": "في جدول (التوزيع التكراري المتجمع الصاعد) المستقل، بماذا يبدأ التكرار في الفئة الأولى وبماذا ينتهي في الفئة الأخيرة؟",
+    "options": [
+      "يبدأ دائماً بصفر، وينتهي بمجموع التكرارات الكلي",
+      "يبدأ بمجموع التكرارات الكلي، وينتهي بصفر",
+      "يبدأ بـ 1، وينتهي بـ 100 دائماً",
+      "يبدأ بتكرار الفئة الأخيرة، وينتهي بتكرار الفئة الأولى"
+    ],
+    "correct": "يبدأ دائماً بصفر، وينتهي بمجموع التكرارات الكلي",
+    "explanation": "في الصفحة 15: في جدول التوزيع التكراري المتجمع الصاعد (بصيغة أقل من الحد الأعلى)، تكون الفئة الأولى دائماً = صفر، وتكرار الفئة الأخيرة = مجموع التكرارات."
+  },
+  {
+    "id": 35,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 14 - 15",
+    "q": "في جدول (التوزيع التكراري المتجمع النازل / الهابط)، كيف تُكتب الفئات وبماذا يبدأ وينتهي؟",
+    "options": [
+      "تُكتب بصيغة (الحد الأدنى فأكثر)، ويبدأ بالمجموع الكلي وينتهي بصفر",
+      "تُكتب بصيغة (أقل من الحد الأعلى)، ويبدأ بصفر وينتهي بالمجموع الكلي",
+      "تُكتب بمراكز الفئات، ويبدأ بالوسط الحسابي وينتهي بالوسيط",
+      "تُكتب كنسب مئوية، ويبدأ بـ 0% وينتهي بـ 50%"
+    ],
+    "correct": "تُكتب بصيغة (الحد الأدنى فأكثر)، ويبدأ بالمجموع الكلي وينتهي بصفر",
+    "explanation": "في الصفحة 14 و 15: التوزيع التكراري المتجمع النازل هو جمع التكرارات من الفئة الكبرى إلى الصغرى، وتُكتب الفئات (الحد الأدنى للفئة فأكثر)، ويبدأ بالمجموع الكلي وينتهي بصفر."
+  },
+  {
+    "id": 36,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 14 - 16",
+    "q": "كيف يتم حساب (التكرار النسبي) لأي فئة في الجدول التكراري، وكم يساوي مجموع التكرارات النسبية لجميع الفئات؟",
+    "options": [
+      "قسمة تكرار الفئة على العدد الكلي للتكرارات، ومجموعها يساوي 1",
+      "ضرب تكرار الفئة في العدد الكلي للتكرارات، ومجموعها يساوي 100",
+      "طرح تكرار الفئة من العدد الكلي للتكرارات، ومجموعها يساوي صفر",
+      "قسمة مركز الفئة على طول الفئة، ومجموعها يساوي 1"
+    ],
+    "correct": "قسمة تكرار الفئة على العدد الكلي للتكرارات، ومجموعها يساوي 1",
+    "explanation": "في الصفحة 14 و 16: التكرار النسبي = تكرار كل فئة ÷ إجمالي التكرارات، ويكون مجموع التكرارات النسبية دائماً مساوياً لـ 1 (ويمكن ضربه في 100 للحصول على النسبة المئوية)."
+  },
+  {
+    "id": 37,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 16",
+    "q": "إذا كان عدد المرضى في إحدى الفئات العمرية يساوي 6 مرضى من إجمالي 30 مريضاً، فكم يساوي التكرار النسبي لهذه الفئة؟",
+    "options": [
+      "0.20",
+      "0.05",
+      "0.50",
+      "5.00"
+    ],
+    "correct": "0.20",
+    "explanation": "التكرار النسبي = تكرار الفئة ÷ مجموع التكرارات = 6 ÷ 30 = 0.20 (أي 20%)."
+  },
+  {
+    "id": 38,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 17",
+    "q": "الرسم البياني الذي يشبه الأعمدة البيانية البسيطة إلا أن أعمدته تكون (متلاصقة) وقاعدة كل عمود تساوي طول الفئة يُسمى:",
+    "options": [
+      "المدرج التكراري",
+      "المضلع التكراري",
+      "الأعمدة البيانية المزدوجة",
+      "المنحنى المتجمع الهابط"
+    ],
+    "correct": "المدرج التكراري",
+    "explanation": "في الصفحة 17: المدرج التكراري يشبه الأعمدة البسيطة إلا أن أعمدته تكون متلاصقة، حيث قاعدة العمود تساوي طول الفئة وارتفاعه يساوي عدد التكرارات للفئة."
+  },
+  {
+    "id": 39,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 18",
+    "q": "كيف يتم رسم (المضلع التكراري) وإقفاله مع المحور الأفقي؟",
+    "options": [
+      "بتحديد نقاط في مراكز الفئات في قمة كل عمود وتوصيلها بخطوط مستقيمة وإضافة فئتين صفريتين قبل الأولى وبعد الأخيرة",
+      "بتوصيل الحدود الدنيا للفئات بخطوط منحنية ممهدة دون إقفال",
+      "برسم أعمدة متباعدة المسافات وتلوينها",
+      "بتوصيل التكرارات المتجمعة الصاعدة والنازلة في رسم واحد"
+    ],
+    "correct": "بتحديد نقاط في مراكز الفئات في قمة كل عمود وتوصيلها بخطوط مستقيمة وإضافة فئتين صفريتين قبل الأولى وبعد الأخيرة",
+    "explanation": "في الصفحة 18: المضلع التكراري يُرسم بتحديد نقاط في مراكز الفئات في قمة كل عمود وتوصيلها بخط مستقيم، ويُقفل مع المحور الأفقي بافتراض فئة سابقة للأولى وفئة لاحقة للأخيرة تكرار كل منهما = صفر."
+  },
+  {
+    "id": 40,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 19",
+    "q": "بماذا يختلف (المنحنى التكراري) عن (المضلع التكراري)؟",
+    "options": [
+      "المنحنى التكراري خط انحنائي ممهد يمر بتوازن بين النقاط بدون انكسارات أو تضلع",
+      "المنحنى التكراري يُرسم بأعمدة متلاصقة بينما المضلع بأعمدة متباعدة",
+      "المنحنى التكراري لا يُقفل مع المحور الأفقي أبداً",
+      "المنحنى التكراري يُستخدم للبيانات الوصفية فقط"
+    ],
+    "correct": "المنحنى التكراري خط انحنائي ممهد يمر بتوازن بين النقاط بدون انكسارات أو تضلع",
+    "explanation": "في الصفحة 19: المنحنى التكراري هو خط انحنائي ممهد يمر بأكبر عدد ممكن من النقاط، ويختلف عن المضلع التكراري بأنه ليس فيه انكسار أو تضلع."
+  },
+  {
+    "id": 41,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 21",
+    "q": "عند رسم المنحنى المتجمع الصاعد والمنحنى المتجمع النازل معاً في شكل واحد، فإن الإحداثي الأفقي لنقطة تقاطعهما يمثل:",
+    "options": [
+      "قيمة الوسيط",
+      "قيمة المنوال",
+      "قيمة المدى المطلق",
+      "نصف التكرارات"
+    ],
+    "correct": "قيمة الوسيط",
+    "explanation": "في الصفحة 21 و 46: عند تقاطع المنحنيين المتجمع الصاعد والنازل، يمثل الإحداثي الرأسي لنقطة التقاطع ترتيب الوسيط (نصف التكرارات)، ويمثل الإحداثي الأفقي قيمة الوسيط."
+  },
+  {
+    "id": 42,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 21",
+    "q": "أي من أشكال المنحنيات التكرارية يشبه (الناقوس أو الجرس) ويكون متماثل الطرفين وتكثر فيه تكرارات القيم المتوسطة؟",
+    "options": [
+      "المنحنى الطبيعي",
+      "المنحنى موجب الالتواء",
+      "المنحنى ذو الفرع الواحد (الرائي المعكوس)",
+      "المنحنى النوني (حرف U)"
+    ],
+    "correct": "المنحنى الطبيعي",
+    "explanation": "في الصفحة 21: المنحنى الطبيعي يشبه الناقوس، متماثل الطرفين بحيث لو رُسم عمود في منتصفه قسمه إلى نصفين متساويين، وتكرارات القيم المتوسطة فيه كثيرة (مثل أطوال وأوزان الأفراد)."
+  },
+  {
+    "id": 43,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 22",
+    "q": "المنحنى التكراري الذي يكون (طرفه الأيمن أطول من الأيسر) وتكون تكرارات القيم الصغيرة فيه كثيرة بينما القيم الكبيرة قليلة (مثل دخول الأفراد في الدول الفقيرة) يُسمى:",
+    "options": [
+      "منحنى موجب الالتواء (ملتوي لليمين)",
+      "منحنى سالب الالتواء (ملتوي لليسار)",
+      "منحنى طبيعي متماثل",
+      "منحنى نوني ذو نهاية صغرى"
+    ],
+    "correct": "منحنى موجب الالتواء (ملتوي لليمين)",
+    "explanation": "في الصفحة 22: المنحنى موجب الالتواء (ملتوي لليمين) يكون طرفه الأيمن أطول من الأيسر وتكون تكرارات القيم الصغيرة كثيرة والكبيرة قليلة، ومثاله تكرارات دخول الأفراد في الدول الفقيرة."
+  },
+  {
+    "id": 44,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 22",
+    "q": "المنحنى التكراري الذي يكون (طرفه الأيسر أطول من الأيمن) وتكون تكرارات القيم الكبيرة فيه كثيرة (مثل دخول الأفراد في الدول الغنية) يُسمى:",
+    "options": [
+      "منحنى سالب الالتواء (ملتوي لليسار)",
+      "منحنى موجب الالتواء (ملتوي لليمين)",
+      "منحنى أسي ذو فرع واحد",
+      "منحنى طبيعي متماثل"
+    ],
+    "correct": "منحنى سالب الالتواء (ملتوي لليسار)",
+    "explanation": "في الصفحة 22: المنحنى سالب الالتواء (ملتوي لليسار) طرفه الأيسر أطول من الأيمن، وتكرارات القيم الصغيرة فيه قليلة والكبيرة كثيرة، ومثاله دخول الأفراد في الدول الغنية."
+  },
+  {
+    "id": 45,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 23",
+    "q": "المنحنى التكراري الذي (ليس له قمة) لأنه يتكون من فرع واحد تزداد فيه التكرارات عند أحد الطرفين وتقل عند الآخر يُسمى:",
+    "options": [
+      "المنحنى التكراري ذو الفرع الواحد (الرائي المعكوس / الأسي)",
+      "المنحنى الطبيعي الناقوسي",
+      "المنحنى التكراري ذو النهاية الصغرى (النوني)",
+      "المنحنى موجب الالتواء"
+    ],
+    "correct": "المنحنى التكراري ذو الفرع الواحد (الرائي المعكوس / الأسي)",
+    "explanation": "في الصفحة 23: المنحنى التكراري ذو الفرع الواحد (المنحنى الرائي المعكوس - المنحنى الأسي) ليس له قمة لأنه يتكون من فرع واحد، مثل توزيع السكان حسب فئات العمر."
+  },
+  {
+    "id": 46,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 23",
+    "q": "المنحنى التكراري الذي يشبه حرف (U) الإنجليزي وتكون فيه القيم الصغيرة والكبيرة أكثر تكراراً من القيم المتوسطة يُسمى:",
+    "options": [
+      "المنحنى التكراري ذو النهاية الصغرى (المنحنى النوني)",
+      "المنحنى الرائي المعكوس",
+      "المنحنى الطبيعي",
+      "المنحنى سالب الالتواء"
+    ],
+    "correct": "المنحنى التكراري ذو النهاية الصغرى (المنحنى النوني)",
+    "explanation": "في الصفحة 23: المنحنى التكراري ذو النهاية الصغرى (المنحنى النوني) يشبه حرف U، وتكون فيه القيم الصغيرة والكبيرة أكثر تكراراً من المتوسطة (مثل توزيع الوفيات حسب العمر)."
+  },
+  {
+    "id": 47,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 24",
+    "q": "في تطبيقات برنامج الإكسل (Excel)، لتحويل محور الفئات من اليسار إلى اليمين نضغط على المحور بالزر الأيمن ونختار تنسيق المحور ثم:",
+    "options": [
+      "إلغاء إشارة (الفئات في ترتيب عكسي)",
+      "تفعيل إشارة (القيم في ترتيب عكسي)",
+      "جعل مقياس عرض التباعد = 100",
+      "اختيار نوع الرسم مبعثر"
+    ],
+    "correct": "إلغاء إشارة (الفئات في ترتيب عكسي)",
+    "explanation": "في الصفحة 24: لتحويل محور الفئات من اليسار إلى اليمين في Excel: تنسيق المحور -> خيارات المحور -> إلغاء إشارة (الفئات في ترتيب عكسي)."
+  },
+  {
+    "id": 48,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 26",
+    "q": "في برنامج الإكسل (Excel)، لتحويل الأعمدة البسيطة إلى أعمدة متلاصقة لرسم (المدرج التكراري) نجعل:",
+    "options": [
+      "مقياس عرض التباعد = صفر",
+      "مقياس عرض التباعد = 100%",
+      "نوع المخطط = عمود مكدس",
+      "ترتيب الفئات = عكسي"
+    ],
+    "correct": "مقياس عرض التباعد = صفر",
+    "explanation": "في الصفحة 26: لرسم المدرج التكراري في Excel ندرج عموداً متفاوت المسافات ثم من تنسيق سلسلة البيانات نجعل (مقياس عرض التباعد = صفر) لتتلاصق الأعمدة."
+  },
+  {
+    "id": 49,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 25",
+    "q": "لرسم (الأعمدة البيانية المجزأة) في برنامج الإكسل (Excel)، نختار من قائمة إدراج (الأعمدة) ثم:",
+    "options": [
+      "عمود مكدس",
+      "عمود متفاوت المسافات",
+      "خطي بعلامات",
+      "مبعثر بخطوط متجانسة"
+    ],
+    "correct": "عمود مكدس",
+    "explanation": "في الصفحة 25: لرسم الأعمدة البيانية المجزأة في Excel نختار من قائمة إدراج (الأعمدة) ثم (عمود مكدس)."
+  },
+  {
+    "id": 50,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 27",
+    "q": "لرسم (المنحنى التكراري) الممهد في برنامج الإكسل (Excel)، نختار من قائمة إدراج:",
+    "options": [
+      "مبعثر ثم (مبعثر بخطوط متجانسة)",
+      "الأعمدة ثم (عمود متفاوت المسافات)",
+      "الأعمدة ثم (عمود مكدس)",
+      "دائري مجوف"
+    ],
+    "correct": "مبعثر ثم (مبعثر بخطوط متجانسة)",
+    "explanation": "في الصفحة 27: لرسم المنحنى التكراري في Excel نختار من أمر إدراج قائمة (مبعثر) ثم (مبعثر بخطوط متجانسة) مع إضافة فئة صفرية قبل الأولى وبعد الأخيرة."
+  },
+  {
+    "id": 51,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 31",
+    "q": "ما المقصود بمفهوم (النزعة المركزية) في التحليل الإحصائي؟",
+    "options": [
+      "ميل مفردات الظاهرة إلى التجمع والتركز حول قيمة معينة هي القيمة المتوسطة",
+      "تباعد مفردات الظاهرة وانتشارها بعيداً عن بعضها البعض",
+      "الفرق بين أكبر قيمة وأصغر قيمة في البيانات",
+      "درجة انحراف المنحنى نحو اليمين أو اليسار"
+    ],
+    "correct": "ميل مفردات الظاهرة إلى التجمع والتركز حول قيمة معينة هي القيمة المتوسطة",
+    "explanation": "في الصفحة 31: النزعة المركزية تعني ميل مفردات الظاهرة إلى التجمع حول قيمة معينة هي القيمة المتوسطة، وتتناقص المفردات تدريجياً كلما ابتعدت عنها."
+  },
+  {
+    "id": 52,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 31",
+    "q": "أي مما يلي لا يُعد من مقاييس النزعة المركزية؟",
+    "options": [
+      "المدى المطلق",
+      "الوسط الحسابي",
+      "الوسيط",
+      "الوسط الهندسي"
+    ],
+    "correct": "المدى المطلق",
+    "explanation": "في الصفحة 31: مقاييس النزعة المركزية الخمسة هي: الوسط الحسابي، الوسيط، المنوال، الوسط الهندسي، والوسط التوافقي. أما المدى فهو من مقاييس التشتت."
+  },
+  {
+    "id": 53,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 32",
+    "q": "إذا أُعطيت قيمة (الوسط الحسابي $\\bar{x}$) لكل مفردة من مفردات الظاهرة البالغ عددها ($n$)، فإن مجموع القيم الجديدة يساوي:",
+    "options": [
+      "المجموع الفعلي للقيم الأصلية للظاهرة ($\\sum x$)",
+      "صفر دائماً",
+      "الوسيط مضروباً في 2",
+      "المدى المطلق للبيانات"
+    ],
+    "correct": "المجموع الفعلي للقيم الأصلية للظاهرة ($\\sum x$)",
+    "explanation": "في الصفحة 32: الوسط الحسابي هو قيمة إذا أُعطيت لكل مفردة كان مجموع القيم الجديدة مساوياً للمجموع الفعلي للقيم الأصلية، أي أن $n \\cdot \\bar{x} = \\sum x$."
+  },
+  {
+    "id": 54,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 32",
+    "q": "إذا كانت أوزان 5 طلاب بالكيلوجرام هي: (50 ، 60 ، 80 ، 70 ، 100)، فما هو الوسط الحسابي لأوزانهم؟",
+    "options": [
+      "72 كجم",
+      "70 كجم",
+      "75 كجم",
+      "80 كجم"
+    ],
+    "correct": "72 كجم",
+    "explanation": "الوسط الحسابي = مجموع القيم ÷ عددها = (50 + 60 + 80 + 70 + 100) ÷ 5 = 360 ÷ 5 = 72 كجم (مثال صفحة 32)."
+  },
+  {
+    "id": 55,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 32",
+    "q": "إذا كان الوسط الحسابي لـ 6 قيم يساوي 15، فكم يساوي مجموع هذه القيم الست ($\\sum x$)؟",
+    "options": [
+      "90",
+      "21",
+      "2.5",
+      "75"
+    ],
+    "correct": "90",
+    "explanation": "من العلاقة $\\sum x = n \\cdot \\bar{x}$، فإن مجموع القيم = 6 × 15 = 90."
+  },
+  {
+    "id": 56,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 33",
+    "q": "ما هو قانون حساب (الوسط الحسابي للبيانات المبوبة) في الجداول التكرارية؟",
+    "options": [
+      "$\\bar{x} = \\frac{\\sum x_i f_i}{\\sum f_i}$ (مجموع حاصل ضرب مراكز الفئات في تكراراتها مقسوماً على مجموع التكرارات)",
+      "$\\bar{x} = \\frac{\\sum f_i}{\\sum x_i}$ (مجموع التكرارات مقسوماً على مجموع مراكز الفئات)",
+      "$\\bar{x} = \\frac{\\sum x_i}{k}$ (مجموع مراكز الفئات مقسوماً على عدد الفئات)",
+      "$\\bar{x} = A + \\frac{N/2 - f_1}{f_2 - f_1} \\times L$"
+    ],
+    "correct": "$\\bar{x} = \\frac{\\sum x_i f_i}{\\sum f_i}$ (مجموع حاصل ضرب مراكز الفئات في تكراراتها مقسوماً على مجموع التكرارات)",
+    "explanation": "في الصفحة 33: الوسط الحسابي للبيانات المبوبة يساوي مجموع حاصل ضرب تكرار الفئات في مراكزها مقسوماً على مجموع التكرارات."
+  },
+  {
+    "id": 57,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 34",
+    "q": "في جدول توزيع الأجور اليومية لـ 100 عامل، إذا كان مجموع حاصل ضرب مراكز الفئات في تكراراتها $\\sum (x \\cdot f) = 9350$، فما قيمة الوسط الحسابي للأجور؟",
+    "options": [
+      "93.5 ريال",
+      "90.0 ريال",
+      "935 ريال",
+      "85.5 ريال"
+    ],
+    "correct": "93.5 ريال",
+    "explanation": "في مثال صفحة 34: $\\bar{x} = \\frac{\\sum x_i f_i}{\\sum f_i} = \\frac{9350}{100} = 93.5$ ريال."
+  },
+  {
+    "id": 58,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 34",
+    "q": "كيف يتم حساب (مركز الفئة) لفئة حدها الأدنى 80 وحدها الأعلى 90؟",
+    "options": [
+      "85",
+      "10",
+      "170",
+      "80"
+    ],
+    "correct": "85",
+    "explanation": "مركز الفئة = (الحد الأدنى للفئة + الحد الأعلى للفئة) ÷ 2 = (80 + 90) ÷ 2 = 170 ÷ 2 = 85."
+  },
+  {
+    "id": 59,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 34",
+    "q": "المتوسط الذي يأخذ عند حسابه (الأهمية النسبية) لكل مفردة من مفردات الظاهرة يُسمى:",
+    "options": [
+      "المتوسط الحسابي المرجح (الموزون)",
+      "المتوسط الهندسي البسيط",
+      "الوسيط الترتيبي",
+      "المنوال البياني"
+    ],
+    "correct": "المتوسط الحسابي المرجح (الموزون)",
+    "explanation": "في الصفحة 34: المتوسط الحسابي المرجح (الموزون) هو المتوسط الذي يأخذ عند حسابه الأهمية النسبية ($w_i$) لكل مفردة: $\\bar{x} = \\frac{\\sum x_i w_i}{\\sum w_i}$."
+  },
+  {
+    "id": 60,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 35 - 36",
+    "q": "حصل طالب على الدرجات التالية: (80 في الرياضيات بوزن 3)، (81 في الإحصاء بوزن 4)، (60 في الاقتصاد بوزن 2)، (69 في المحاسبة بوزن 1). ما هو متوسطه الحسابي المرجح؟",
+    "options": [
+      "75.3",
+      "72.5",
+      "74.3",
+      "72.8"
+    ],
+    "correct": "75.3",
+    "explanation": "في مثال (1) صفحة 36 (درجات خالد): البسط = (80×3) + (81×4) + (60×2) + (69×1) = 240 + 324 + 120 + 69 = 753. والمقام = مجموع الأوزان = 3+4+2+1 = 10. إذن المتوسط المرجح = 753 ÷ 10 = 75.3."
+  },
+  {
+    "id": 61,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 37",
+    "q": "مجتمع مكون من 600 فرد ثلثهم من الإناث (وسط دخلهن 70 ريالاً) والباقي ذكور (وسط دخلهم 60 ريالاً). ما هو الوسط الحسابي لدخل المجتمع ككل؟",
+    "options": [
+      "63.33 ريال",
+      "65.00 ريال",
+      "66.67 ريال",
+      "60.00 ريال"
+    ],
+    "correct": "63.33 ريال",
+    "explanation": "في مثال (2) صفحة 37: عدد الإناث = (1/3) × 600 = 200، وعدد الذكور = 400. الوسط المرجح = [(70 × 200) + (60 × 400)] ÷ 600 = (14000 + 24000) ÷ 600 = 38000 ÷ 600 = 63.33 ريال."
+  },
+  {
+    "id": 62,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 37 - 38",
+    "q": "إذا كان لدينا ثلاث مجموعات (متساوية في عدد المفردات $n_1 = n_2 = n_3$) وكانت أوساطها الحسابية هي: (71.4 ، 74.4 ، 71.7)، فما هو الوسط الحسابي للمجموعات الثلاث معاً؟",
+    "options": [
+      "72.5",
+      "71.4",
+      "74.4",
+      "73.0"
+    ],
+    "correct": "72.5",
+    "explanation": "في مثال (3) صفحة 38: عند تساوي أحجام العينات، يكون الوسط الكلي هو وسط الأوساط: (71.4 + 74.4 + 71.7) ÷ 3 = 217.5 ÷ 3 = 72.5."
+  },
+  {
+    "id": 63,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 39 - 40",
+    "q": "إذا كانت لدينا ثلاث مجموعات غير متساوية الحجم: المجموعة الأولى (2 طالب بوسط 70)، والثانية (3 طلاب بوسط 74.3)، والثالثة (4 طلاب بوسط 75)، فما الوسط الحسابي الكلي؟",
+    "options": [
+      "73.7",
+      "73.1",
+      "74.3",
+      "72.5"
+    ],
+    "correct": "73.7",
+    "explanation": "في مثال (4) صفحة 40: نستخدم الوسط المرجح بالأحجام: [(70×2) + (74.3×3) + (75×4)] ÷ (2+3+4) = (140 + 222.9 + 300) ÷ 9 = 662.9 ÷ 9 = 73.7."
+  },
+  {
+    "id": 64,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 41",
+    "q": "أي مما يلي يُعد من (مزايا) الوسط الحسابي؟",
+    "options": [
+      "مقياس كافٍ وتام لأنه يستخدم جميع المفردات في حسابه وأكثر المقاييس استقراراً",
+      "لا يتأثر بالقيم الشاذة والمتطرفة نهائياً",
+      "يمكن إيجاده بسهولة بالرسم البياني",
+      "يمكن حسابه من الجداول التكرارية المفتوحة"
+    ],
+    "correct": "مقياس كافٍ وتام لأنه يستخدم جميع المفردات في حسابه وأكثر المقاييس استقراراً",
+    "explanation": "في الصفحة 41: مزايا الوسط الحسابي: سهولة حسابه، مقياس كافٍ وتام يستخدم جميع المفردات، وأكثر المقاييس استقراراً خاصة إذا كان حجم العينة كبيراً."
+  },
+  {
+    "id": 65,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 41",
+    "q": "أي مما يلي يُعد من (عيوب) الوسط الحسابي؟",
+    "options": [
+      "يتأثر بالقيم الشاذة والمتطرفة ولا يمكن حسابه من الجداول المفتوحة أو بالرسم",
+      "يهمل معظم مفردات الظاهرة ولا يعتمد إلا على قيمة واحدة",
+      "لا يمكن حسابه للبيانات الكمية المتصلة",
+      "تتعدد قيمه للظاهرة الواحدة مثل المنوال"
+    ],
+    "correct": "يتأثر بالقيم الشاذة والمتطرفة ولا يمكن حسابه من الجداول المفتوحة أو بالرسم",
+    "explanation": "في الصفحة 41: عيوب الوسط الحسابي ثلاثة: 1) يتأثر بالقيم الشاذة والمتطرفة، 2) لا يمكن حسابه من الجداول التكرارية المفتوحة، 3) لا يمكن إيجاده بالرسم."
+  },
+  {
+    "id": 66,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 41",
+    "q": "القيمة التي تتوسط مجموعة القيم بعد ترتيبها تصاعدياً أو تنازلياً بحيث يتساوى عدد المفردات التي تقل عنها والتي تزيد عنها هي:",
+    "options": [
+      "الوسيط (Median)",
+      "المنوال (Mode)",
+      "الوسط الحسابي (Mean)",
+      "المدى (Range)"
+    ],
+    "correct": "الوسيط (Median)",
+    "explanation": "في الصفحة 41: الوسيط هو القيمة التي تتوسط مجموعة القيم بعد ترتيبها تصاعدياً أو تنازلياً، بحيث عدد المفردات التي تقل عنه = عدد المفردات التي تزيد عنه."
+  },
+  {
+    "id": 67,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 42",
+    "q": "إذا كان عدد مفردات البيانات غير المبوبة ($n$) عدداً فردياً، فما هو قانون تحديد (ترتيب الوسيط) بعد ترتيب البيانات؟",
+    "options": [
+      "$\\frac{n + 1}{2}$",
+      "$\\frac{n}{2}$",
+      "$\\frac{n - 1}{2}$",
+      "$n + 1$"
+    ],
+    "correct": "$\\frac{n + 1}{2}$",
+    "explanation": "في الصفحة 42: إذا كان عدد البيانات ($n$) فردياً، يكون الوسيط هو القيمة التي ترتيبها $\\frac{n+1}{2}$ بعد ترتيب البيانات تصاعدياً أو تنازلياً."
+  },
+  {
+    "id": 68,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 42",
+    "q": "ما هو الوسيط لمجموعة القيم التالية: (3 ، 8 ، 5 ، 4 ، 9)؟",
+    "options": [
+      "5",
+      "4",
+      "8",
+      "5.8"
+    ],
+    "correct": "5",
+    "explanation": "في مثال صفحة 42: أولاً نرتب القيم تصاعدياً: (3 ، 4 ، 5 ، 8 ، 9). عدد القيم n = 5 (فردي)، وترتيب الوسيط = (5+1)÷2 = 3. القيمة الثالثة هي 5."
+  },
+  {
+    "id": 69,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 42",
+    "q": "ما هو الوسيط لأوزان 6 أشخاص التالية: (50 ، 60 ، 80 ، 70 ، 40 ، 100)؟",
+    "options": [
+      "65",
+      "60",
+      "70",
+      "66.7"
+    ],
+    "correct": "65",
+    "explanation": "في مثال صفحة 42: نرتب الأوزان تصاعدياً: (40 ، 50 ، 60 ، 70 ، 80 ، 100). العدد n = 6 (زوجي)، فنأخذ الوسط الحسابي للقيمتين ذات الترتيب الثالث والرابع: (60 + 70) ÷ 2 = 65."
+  },
+  {
+    "id": 70,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 42",
+    "q": "أوجد الوسيط للقيم التالية: (18 ، 10 ، 24 ، 14 ، 20 ، 12):",
+    "options": [
+      "16",
+      "14",
+      "18",
+      "17"
+    ],
+    "correct": "16",
+    "explanation": "نرتب القيم تصاعدياً: (10 ، 12 ، 14 ، 18 ، 20 ، 24). عدد القيم 6 (زوجي)، والوسيط هو متوسط القيمتين الثالثة والرابعة: (14 + 18) ÷ 2 = 32 ÷ 2 = 16."
+  },
+  {
+    "id": 71,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 43",
+    "q": "في حساب الوسيط من (البيانات المبوبة) باستخدام القانون $Med = A + \\frac{\\frac{N}{2} - f_1}{f_2 - f_1} \\times L$، ماذا يمثل الرمز ($f_1$)؟",
+    "options": [
+      "التكرار المتجمع السابق للفئة الوسيطية",
+      "التكرار المتجمع اللاحق للفئة الوسيطية",
+      "تكرار الفئة الوسيطية الأصلي",
+      "طول الفئة الوسيطية"
+    ],
+    "correct": "التكرار المتجمع السابق للفئة الوسيطية",
+    "explanation": "في الصفحة 43: في قانون الوسيط للبيانات المبوبة، يمثل A الحد الأدنى للفئة الوسيطية، و N/2 ترتيب الوسيط، و f1 التكرار المتجمع السابق، و f2 التكرار المتجمع اللاحق، و L طول الفئة."
+  },
+  {
+    "id": 72,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 44 - 45",
+    "q": "في جدول توزيع الأجور لـ 100 عامل، وقع ترتيب الوسيط (50) في الفئة (90 - 100)، وكان التكرار المتجمع السابق (40) والتكرار المتجمع اللاحق (70). كم تبلغ قيمة الوسيط؟",
+    "options": [
+      "93.3",
+      "95.0",
+      "94.3",
+      "92.5"
+    ],
+    "correct": "93.3",
+    "explanation": "في مثال صفحة 45: $Med = 90 + \\frac{50 - 40}{70 - 40} \\times 10 = 90 + \\frac{10}{30} \\times 10 = 90 + 3.33 = 93.3$."
+  },
+  {
+    "id": 73,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 48",
+    "q": "أي مما يلي يُعد من (مزايا) الوسيط مقارنة بالوسط الحسابي؟",
+    "options": [
+      "لا يتأثر بالقيم الشاذة ويمكن حسابه بالرسم ومن البيانات الوصفية الترتيبية والجداول المفتوحة",
+      "يستخدم جميع مفردات الظاهرة في حسابه",
+      "أكثر استقراراً من الوسط الحسابي في العينات الكبيرة",
+      "يُحسب بضرب جميع القيم وأخذ الجذر النوني لها"
+    ],
+    "correct": "لا يتأثر بالقيم الشاذة ويمكن حسابه بالرسم ومن البيانات الوصفية الترتيبية والجداول المفتوحة",
+    "explanation": "في الصفحة 48: مزايا الوسيط: يمكن حسابه بالرسم، لا يتأثر بالقيم الشاذة، يمكن حسابه من البيانات الكمية والوصفية، ويمكن حسابه من الجداول المفتوحة (ما لم يقع في الفئة المفتوحة)."
+  },
+  {
+    "id": 74,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 48",
+    "q": "متى (لا يمكن) حساب الوسيط من الجداول التكرارية المفتوحة؟",
+    "options": [
+      "إذا وقع الوسيط داخل الفئة المفتوحة نفسها",
+      "إذا كانت جميع الفئات مغلقة ومتساوية الطول",
+      "إذا كان مجموع التكرارات عدداً زوجياً",
+      "إذا كان الجدول يحتوي على أكثر من 7 فئات"
+    ],
+    "correct": "إذا وقع الوسيط داخل الفئة المفتوحة نفسها",
+    "explanation": "في الصفحة 48: يمكن حساب الوسيط من الجداول التكرارية المفتوحة ولكن إذا وقع الوسيط في الفئة المفتوحة فلا يمكن حسابه."
+  },
+  {
+    "id": 75,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 48",
+    "q": "من (عيوب) الوسيط كما وردت في المنهج:",
+    "options": [
+      "لا يدخل في حسابه سوى قراءة واحدة أو اثنتين من المجموعة كلها",
+      "يتأثر بشدة بالقيم المتطرفة والشاذة",
+      "لا يمكن إيجاده بالرسم البياني",
+      "لا يمكن حسابه للبيانات غير المبوبة الفردية"
+    ],
+    "correct": "لا يدخل في حسابه سوى قراءة واحدة أو اثنتين من المجموعة كلها",
+    "explanation": "في الصفحة 48: من عيوب الوسيط أنه لا يدخل في حسابه سوى قراءة واحدة أو اثنتين من المجموعة كلها، وغير مفيد في حالة اختلاف الأهمية النسبية للمفردات."
+  },
+  {
+    "id": 76,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 48 - 49",
+    "q": "القيمة الأكثر شيوعاً أو القيمة التي تتكرر أكثر من غيرها في مجموعة من القيم تُسمى:",
+    "options": [
+      "المنوال (Mode)",
+      "الوسيط (Median)",
+      "الوسط الحسابي (Mean)",
+      "المدى الربيعي"
+    ],
+    "correct": "المنوال (Mode)",
+    "explanation": "في الصفحة 48: المنوال (Mode) لمجموعة من القيم هو القيمة الأكثر شيوعاً، أي القيمة التي تتكرر أكثر من غيرها."
+  },
+  {
+    "id": 77,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 49",
+    "q": "ما هو المنوال لمجموعة القيم التالية: (4 ، 5 ، 6 ، 5 ، 8 ، 5 ، 7 ، 6)؟",
+    "options": [
+      "5",
+      "6",
+      "8",
+      "لا يوجد منوال"
+    ],
+    "correct": "5",
+    "explanation": "في مثال (أ) صفحة 49: القيمة 5 تكررت 3 مرات وهي أكثر من غيرها، لذا المنوال = 5."
+  },
+  {
+    "id": 78,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 49",
+    "q": "ما هو المنوال لمجموعة القيم التالية: (2 ، 4 ، 6 ، 8 ، 10 ، 12 ، 15)؟",
+    "options": [
+      "لا يوجد منوال",
+      "8",
+      "2 و 15",
+      "صفر"
+    ],
+    "correct": "لا يوجد منوال",
+    "explanation": "في مثال (ب) صفحة 49: جميع القيم ظهرت مرة واحدة فقط ولم تتكرر أي قيمة، وبالتالي لا يوجد منوال."
+  },
+  {
+    "id": 79,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 49",
+    "q": "ما هو المنوال لمجموعة القيم التالية: (5 ، 7 ، 8 ، 9 ، 7 ، 8 ، 10 ، 5 ، 7 ، 8)؟",
+    "options": [
+      "7 و 8 (يوجد منوالان)",
+      "5 فقط",
+      "7.5",
+      "لا يوجد منوال"
+    ],
+    "correct": "7 و 8 (يوجد منوالان)",
+    "explanation": "في مثال (ج) صفحة 49: كل من القيمتين 7 و 8 تكررت 3 مرات (وهو أعلى تكرار)، لذا يوجد منوالان هما 7 و 8."
+  },
+  {
+    "id": 80,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 49",
+    "q": "في الجداول التكرارية (البيانات المبوبة)، كيف يتم تحديد (الفئة المنوالية)؟",
+    "options": [
+      "هي الفئة ذات التكرار الأكبر",
+      "هي الفئة الأولى في الجدول دائماً",
+      "هي الفئة التي يقع فيها ترتيب الوسيط N/2",
+      "هي الفئة ذات التكرار الأصغر"
+    ],
+    "correct": "هي الفئة ذات التكرار الأكبر",
+    "explanation": "في الصفحة 49: بما أن المنوال هو القيمة الأكثر تكراراً فإنه يقع في الفئة ذات التكرار الأكثر وتُسمى (الفئة المنوالية)."
+  },
+  {
+    "id": 81,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 49 - 50",
+    "q": "في حساب المنوال للبيانات المبوبة بـ (طريقة الرافعة) $Mod = A + x$ حيث $f_1(x) = f_2(L - x)$، إذا كانت الفئة المنوالية (90 - 100) وتكرار الفئة السابقة $f_1 = 20$ واللاحقة $f_2 = 15$، فكم تبلغ قيمة المنوال؟",
+    "options": [
+      "94.3",
+      "94.0",
+      "95.0",
+      "93.3"
+    ],
+    "correct": "94.3",
+    "explanation": "في مثال صفحة 50: $20x = 15(10 - x) \\implies 20x = 150 - 15x \\implies 35x = 150 \\implies x = 4.3$. إذن $Mod = 90 + 4.3 = 94.3$."
+  },
+  {
+    "id": 82,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 51",
+    "q": "عند حساب المنوال بطريقة الرافعة، إذا كان تكرار الفئة السابقة للفئة المنوالية ($f_1$) أكبر من تكرار الفئة اللاحقة ($f_2$)، فإن قيمة المنوال:",
+    "options": [
+      "تميل نحو بداية الفئة المنوالية",
+      "تميل نحو نهاية الفئة المنوالية",
+      "تساوي مركز الفئة المنوالية تماماً",
+      "تقع خارج الفئة المنوالية"
+    ],
+    "correct": "تميل نحو بداية الفئة المنوالية",
+    "explanation": "في الصفحة 51: إذا كان تكرار الفئة السابقة أكبر من اللاحقة يميل المنوال نحو بداية الفئة المنوالية، وإذا كانت اللاحقة أكبر يميل نحو نهايتها، وإذا تساويا يساوي مركز الفئة."
+  },
+  {
+    "id": 83,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 51",
+    "q": "ما هو العيب الرئيسي لـ (طريقة الرافعة) في حساب المنوال للبيانات المبوبة؟",
+    "options": [
+      "أنها تهمل تكرار الفئة المنوالية نفسها (f) في الحساب ولا تستفيد منه إلا في تحديد الفئة",
+      "أنها تتطلب رسم المنحنى المتجمع الصاعد أولاً",
+      "أنها لا تعمل إلا إذا كانت أطوال الفئات مختلفة",
+      "أنها تعطي دائماً قيمة أكبر من الحد الأعلى للفئة"
+    ],
+    "correct": "أنها تهمل تكرار الفئة المنوالية نفسها (f) في الحساب ولا تستفيد منه إلا في تحديد الفئة",
+    "explanation": "في الصفحة 51: عيب طريقة الرافعة أنها تهمل تكرار الفئة المنوالية نفسها (f) عند حساب قيمة المنوال، ويتم تلافي هذا العيب في طريقة الفروق (بيرسون)."
+  },
+  {
+    "id": 84,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 52 - 53",
+    "q": "في حساب المنوال بـ (طريقة الفروق / بيرسون) $\\frac{x}{L - x} = \\frac{f - f_1}{f - f_2}$، إذا كانت الفئة المنوالية (90 - 100) وتكرارها $f = 30$ والتكرار السابق $f_1 = 20$ واللاحق $f_2 = 15$، فكم تبلغ قيمة المنوال؟",
+    "options": [
+      "94",
+      "94.3",
+      "96",
+      "93.5"
+    ],
+    "correct": "94",
+    "explanation": "في مثال صفحة 53: $\\frac{x}{10-x} = \\frac{30-20}{30-15} = \\frac{10}{15} \\implies 15x = 100 - 10x \\implies 25x = 100 \\implies x = 4$. إذن $Mod = 90 + 4 = 94$ وهي أدق من طريقة الرافعة."
+  },
+  {
+    "id": 85,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 53 - 54",
+    "q": "من أي رسم بياني يتم استخراج قيمة (المنوال) بالرسم للبيانات المبوبة؟",
+    "options": [
+      "من المدرج التكراري",
+      "من المنحنى المتجمع الصاعد",
+      "من المنحنى المتجمع الهابط",
+      "من الأعمدة البيانية المجزأة"
+    ],
+    "correct": "من المدرج التكراري",
+    "explanation": "في الصفحة 53 و 54: يتم حساب المنوال بالرسم من المدرج التكراري بتوصيل الرأس الأيمن العلوي لمستطيل الفئة المنوالية بالرأس الأيمن العلوي للفئة السابقة، والرأس الأيسر العلوي للفئة المنوالية بالأيسر العلوي للاحقة."
+  },
+  {
+    "id": 86,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 54",
+    "q": "أي مما يلي يُعد من (عيوب) المنوال كما ورد في المنهج؟",
+    "options": [
+      "قيمته تقريبية وليست دقيقة ولا يمكن حسابه في التوزيعات ذات المنحنيات بفرع واحد",
+      "يتأثر بشدة بالقيم المتطرفة والشاذة",
+      "لا يمكن حسابه من الجداول التكرارية",
+      "صعوبة حسابه للبيانات غير المبوبة"
+    ],
+    "correct": "قيمته تقريبية وليست دقيقة ولا يمكن حسابه في التوزيعات ذات المنحنيات بفرع واحد",
+    "explanation": "في الصفحة 54: عيوب المنوال ثلاثة: 1) قيمته ليست دقيقة لأن طرقه تقريبية، 2) لا يستخدم جميع البيانات المتاحة، 3) لا يمكن حسابه في حالة التوزيعات ذات المنحنيات بفرع واحد."
+  },
+  {
+    "id": 87,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 55",
+    "q": "في حالة التوزيعات التكرارية (المتماثلة - ذات التوزيع الطبيعي)، ما هي العلاقة بين الوسط الحسابي والوسيط والمنوال؟",
+    "options": [
+      "الوسط الحسابي = الوسيط = المنوال",
+      "الوسط الحسابي > الوسيط > المنوال",
+      "المنوال > الوسيط > الوسط الحسابي",
+      "الوسط الحسابي = 3 الوسيط - 2 المنوال"
+    ],
+    "correct": "الوسط الحسابي = الوسيط = المنوال",
+    "explanation": "في الصفحة 55: في حالة التوزيعات التكرارية المتماثلة (ذات التوزيع الطبيعي) تتطابق المقاييس الثلاثة: الوسط الحسابي = الوسيط = المنوال."
+  },
+  {
+    "id": 88,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 55",
+    "q": "في حالة التوزيعات التكرارية (القريبة من التماثل)، ما هي المعادلة الصحيحة التي تربط المنوال بالوسيط والوسط الحسابي؟",
+    "options": [
+      "المنوال = 3 الوسيط - 2 الوسط الحسابي",
+      "المنوال = 2 الوسيط - 3 الوسط الحسابي",
+      "المنوال = 3 الوسط الحسابي - 2 الوسيط",
+      "المنوال = (الوسط الحسابي + الوسيط) ÷ 2"
+    ],
+    "correct": "المنوال = 3 الوسيط - 2 الوسط الحسابي",
+    "explanation": "في الصفحة 55: في التوزيعات القريبة من التماثل، العلاقة الأساسية هي: المنوال = 3 الوسيط - 2 الوسط الحسابي."
+  },
+  {
+    "id": 89,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 55",
+    "q": "في توزيع قريب من التماثل، إذا كان الوسط الحسابي = 20 والوسيط = 22، فكم تبلغ قيمة المنوال؟",
+    "options": [
+      "26",
+      "24",
+      "18",
+      "21"
+    ],
+    "correct": "26",
+    "explanation": "بتطبيق العلاقة في صفحة 55: المنوال = 3(الوسيط) - 2(الوسط الحسابي) = 3(22) - 2(20) = 66 - 40 = 26."
+  },
+  {
+    "id": 90,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 55",
+    "q": "في التوزيعات القريبة من التماثل، كيف يمكن حساب (الوسط الحسابي) بمعلومية الوسيط والمنوال؟",
+    "options": [
+      "الوسط الحسابي = [3(الوسيط) - المنوال] ÷ 2",
+      "الوسط الحسابي = [3(المنوال) - الوسيط] ÷ 2",
+      "الوسط الحسابي = [المنوال + 2(الوسيط)] ÷ 3",
+      "الوسط الحسابي = 3(الوسيط) + 2(المنوال)"
+    ],
+    "correct": "الوسط الحسابي = [3(الوسيط) - المنوال] ÷ 2",
+    "explanation": "في الصفحة 55 (المعادلة رقم 2): الوسط الحسابي = (3/2)(الوسيط) - (1/2)(المنوال) = [3(الوسيط) - المنوال] ÷ 2."
+  },
+  {
+    "id": 91,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 55",
+    "q": "في توزيع قريب من التماثل، إذا كان الوسيط = 17.8 والمنوال = 18، فكم تبلغ قيمة الوسط الحسابي؟",
+    "options": [
+      "17.7",
+      "17.9",
+      "18.2",
+      "17.5"
+    ],
+    "correct": "17.7",
+    "explanation": "بتطبيق المعادلة (2) صفحة 55: الوسط الحسابي = [3(17.8) - 18] ÷ 2 = (53.4 - 18) ÷ 2 = 35.4 ÷ 2 = 17.7."
+  },
+  {
+    "id": 92,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 55",
+    "q": "في التوزيعات القريبة من التماثل، ما هي المعادلة الصحيحة لحساب (الوسيط) بمعلومية المنوال والوسط الحسابي؟",
+    "options": [
+      "الوسيط = [المنوال + 2(الوسط الحسابي)] ÷ 3",
+      "الوسيط = [المنوال - 2(الوسط الحسابي)] ÷ 3",
+      "الوسيط = [2(المنوال) + الوسط الحسابي] ÷ 3",
+      "الوسيط = 3(المنوال) - 2(الوسط الحسابي)"
+    ],
+    "correct": "الوسيط = [المنوال + 2(الوسط الحسابي)] ÷ 3",
+    "explanation": "في الصفحة 55 (المعادلة رقم 3): الوسيط = (1/3)(المنوال) + (2/3)(الوسط الحسابي) = [المنوال + 2(الوسط الحسابي)] ÷ 3."
+  },
+  {
+    "id": 93,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 55",
+    "q": "في توزيع قريب من التماثل، إذا كان الوسط الحسابي = 15 والمنوال = 18، فكم تبلغ قيمة الوسيط؟",
+    "options": [
+      "16",
+      "16.5",
+      "17",
+      "14"
+    ],
+    "correct": "16",
+    "explanation": "بتطبيق المعادلة (3) صفحة 55: الوسيط = [18 + 2(15)] ÷ 3 = (18 + 30) ÷ 3 = 48 ÷ 3 = 16."
+  },
+  {
+    "id": 94,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 41 - 54",
+    "q": "أي مقياس من مقاييس النزعة المركزية التالية هو الوحيد الذي يدخل في حسابه (جميع مفردات الظاهرة) دون استثناء؟",
+    "options": [
+      "الوسط الحسابي",
+      "الوسيط",
+      "المنوال",
+      "المدى"
+    ],
+    "correct": "الوسط الحسابي",
+    "explanation": "الوسط الحسابي (ص 41) هو مقياس كافٍ وتام لأنه يستخدم جميع المفردات في حسابه، بخلاف الوسيط (يستخدم قيمة أو قيمتين) والمنوال (يستخدم القيمة الأكثر تكراراً فقط)."
+  },
+  {
+    "id": 95,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 48",
+    "q": "إذا أردنا حساب مقياس للنزعة المركزية لبيانات وصفية غير رقمية (مثل التقديرات: مقبول، جيد، جيد جداً، ممتاز)، فأي مقياسين يمكن استخدامهما؟",
+    "options": [
+      "الوسيط والمنوال",
+      "الوسط الحسابي والوسط الهندسي",
+      "الوسط الحسابي والمدى",
+      "الوسط التوافقي والوسط الحسابي"
+    ],
+    "correct": "الوسيط والمنوال",
+    "explanation": "في الصفحة 48 و 54: يمكن حساب الوسيط للبيانات الوصفية المرتبة (الترتيبية)، كما يمكن حساب المنوال للبيانات الوصفية لكونه الأكثر شيوعاً، بينما الوسط الحسابي يتطلب قيماً رقمية."
+  },
+  {
+    "id": 96,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 14",
+    "q": "إذا أردنا معرفة عدد الأفراد الذين (تقل) أعمارهم عن 40 سنة من جدول توزيع تكراري، فإننا نلجأ إلى:",
+    "options": [
+      "التكرار المتجمع الصاعد (مجموع تكرارات الفئات السابقة للحد 40)",
+      "التكرار المتجمع النازل",
+      "المدى المطلق",
+      "مركز الفئة الأخيرة"
+    ],
+    "correct": "التكرار المتجمع الصاعد (مجموع تكرارات الفئات السابقة للحد 40)",
+    "explanation": "في الصفحة 14: لمعرفة المفردات التي تقل قيمتها عن حد معين نجمع تكرارات الفئات التي تسبق ذلك الحد، وهو ما يعرضه جدول التوزيع التكراري المتجمع الصاعد."
+  },
+  {
+    "id": 97,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 14",
+    "q": "إذا أردنا معرفة عدد الأفراد الذين (تزيد) أعمارهم عن 60 سنة من جدول توزيع تكراري، فإننا نستخدم:",
+    "options": [
+      "التكرار المتجمع النازل (الهابط)",
+      "التكرار المتجمع الصاعد",
+      "التكرار النسبي للفئة الأولى",
+      "مراكز الفئات"
+    ],
+    "correct": "التكرار المتجمع النازل (الهابط)",
+    "explanation": "في الصفحة 14 و 15: التوزيع التكراري المتجمع النازل يوضح عدد المفردات التي تساوي أو تزيد عن الحد الأدنى للفئة (صيغة: الحد الأدنى فأكثر)."
+  },
+  {
+    "id": 98,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 16",
+    "q": "عند وضع التكرار المطلق والتكرار المتجمع الصاعد والتكرار النسبي في جدول واحد باستخدام الفئات الأصلية (10-، 20-، ...)، بماذا يبدأ التكرار المتجمع الصاعد في الصف الأول؟",
+    "options": [
+      "بتكرار الفئة الأولى نفسها وليس بالصفر",
+      "بالصفر دائماً",
+      "بمجموع التكرارات الكلي",
+      "بالرقم 1"
+    ],
+    "correct": "بتكرار الفئة الأولى نفسها وليس بالصفر",
+    "explanation": "في ملاحظة صفحة 16: عند وضع التكرارات في جدول واحد نلتزم بالفئات الأصلية، ونلاحظ أن التكرار المتجمع الصاعد لم يبدأ من الصفر وإنما بتكرار الفئة الأولى."
+  },
+  {
+    "id": 99,
+    "chapter": "الفصل الثاني: البيانات والعرض البياني والجدولي",
+    "page": "ص 12",
+    "q": "عند تبويب بيانات كمية متصلة تحتوي على كسور عشرية (مثل 69.5)، كيف يُفضل كتابة حدود الفئات؟",
+    "options": [
+      "(10 - إلى أقل من 20) ، (20 - إلى أقل من 30) ... وهكذا",
+      "(10 - 19) ، (20 - 29) ... وهكذا",
+      "كتابة الأعداد الصحيحة فقط وإهمال الكسور",
+      "وضع كل رقم عشري في فئة مستقلة"
+    ],
+    "correct": "(10 - إلى أقل من 20) ، (20 - إلى أقل من 30) ... وهكذا",
+    "explanation": "في الصفحة 12: طالما أن البيانات تمثل متغيراً متصلاً يشمل قيماً كسرية مثل (69.5)، نجعل حدود الفئة كالتالي: (10 - إلى أقل من 20)، (20 - إلى أقل من 30) حتى لا تضيع القيم الكسرية بين الفئات."
+  },
+  {
+    "id": 100,
+    "chapter": "الفصل الثالث: مقاييس النزعة المركزية",
+    "page": "ص 51",
+    "q": "في حساب المنوال للبيانات المبوبة بطريقة الرافعة، إذا تساوى تكرار الفئة السابقة مع تكرار الفئة اللاحقة ($f_1 = f_2$)، فأين يقع المنوال؟",
+    "options": [
+      "في مركز الفئة المنوالية تماماً",
+      "عند الحد الأدنى للفئة المنوالية",
+      "عند الحد الأعلى للفئة المنوالية",
+      "يساوي صفراً"
+    ],
+    "correct": "في مركز الفئة المنوالية تماماً",
+    "explanation": "في الصفحة 51: إذا كان تكرار الفئة السابقة للفئة المنوالية = تكرار الفئة اللاحقة، فإن المنوال يقع في مركز الفئة المنوالية (منتصفها تماماً)."
+  }
+];
+
+    const ARABIC_LETTERS = ['أ', 'ب', 'ج', 'د'];
+    let currentExam = [];
+    let currentIndex = 0;
+    let userAnswers = {}; // index -> selected option text
+    let timerInterval = null;
+    let secondsElapsed = 0;
+    let timeLimitSeconds = 0;
+    let lastWrongPool = [];
+
+    // Initialize UI
+    document.addEventListener('DOMContentLoaded', () => {
+      updateSeenStats();
+      if (localStorage.getItem('stat_theme') === 'dark') {
+        document.body.classList.add('dark');
+        document.getElementById('themeBtn').textContent = '☀️ الوضع النهاري';
+      }
+    });
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      const isDark = document.body.classList.contains('dark');
+      localStorage.setItem('stat_theme', isDark ? 'dark' : 'light');
+      document.getElementById('themeBtn').textContent = isDark ? '☀️ الوضع النهاري' : '🌙 الوضع الليلي';
+    }
+
+    // Fisher-Yates unbiased shuffle
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getSeenIds() {
+      try {
+        return JSON.parse(localStorage.getItem('stat_seen_ids') || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveSeenIds(ids) {
+      const existing = new Set(getSeenIds());
+      ids.forEach(id => existing.add(id));
+      localStorage.setItem('stat_seen_ids', JSON.stringify([...existing]));
+      updateSeenStats();
+    }
+
+    function resetSeenHistory() {
+      localStorage.removeItem('stat_seen_ids');
+      updateSeenStats();
+      alert('تم تصفير سجل الأسئلة السابقة بنجاح! ستظهر لك الأسئلة من جديد.');
+    }
+
+    function updateSeenStats() {
+      document.getElementById('totalBankCount').textContent = QUESTION_BANK.length;
+      document.getElementById('seenCount').textContent = getSeenIds().length;
+    }
+
+    function startExam(customPool = null) {
+      const chapter = document.getElementById('chapterSelect').value;
+      const requestedCount = parseInt(document.getElementById('countSelect').value, 10);
+      const timerMinutes = parseInt(document.getElementById('timerSelect').value, 10);
+
+      let pool = customPool;
+      if (!pool) {
+        pool = chapter === 'all'
+          ? [...QUESTION_BANK]
+          : QUESTION_BANK.filter(q => q.chapter === chapter);
+      }
+
+      // Smart non-repeating selection: prioritize unseen questions first
+      const seenSet = new Set(getSeenIds());
+      const unseen = shuffleArray(pool.filter(q => !seenSet.has(q.id)));
+      const seen = shuffleArray(pool.filter(q => seenSet.has(q.id)));
+
+      let selected = [...unseen, ...seen].slice(0, Math.min(requestedCount, pool.length));
+      selected = shuffleArray(selected);
+
+      // Shuffle options for EVERY single question so correct answer position is completely random
+      currentExam = selected.map(q => ({
+        ...q,
+        shuffledOptions: shuffleArray(q.options)
+      }));
+
+      saveSeenIds(currentExam.map(q => q.id));
+
+      currentIndex = 0;
+      userAnswers = {};
+
+      document.getElementById('homeScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('examScreen').classList.remove('hidden');
+
+      document.getElementById('totalQNum').textContent = currentExam.length;
+      document.getElementById('totalQNum2').textContent = currentExam.length;
+
+      setupTimer(timerMinutes);
+      renderPalette();
+      renderQuestion();
+    }
+
+    function retryWrongQuestions() {
+      if (lastWrongPool.length === 0) return;
+      startExam(lastWrongPool);
+    }
+
+    function setupTimer(minutes) {
+      clearInterval(timerInterval);
+      secondsElapsed = 0;
+      timeLimitSeconds = minutes * 60;
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        secondsElapsed++;
+        updateTimerDisplay();
+        if (timeLimitSeconds > 0 && secondsElapsed >= timeLimitSeconds) {
+          clearInterval(timerInterval);
+          alert('انتهى الوقت المحدد للاختبار! سيتم عرض نتيجتك الآن.');
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const display = document.getElementById('timerDisplay');
+      let secs = timeLimitSeconds > 0 ? Math.max(0, timeLimitSeconds - secondsElapsed) : secondsElapsed;
+      const m = String(Math.floor(secs / 60)).padStart(2, '0');
+      const s = String(secs % 60).padStart(2, '0');
+      display.textContent = `${m}:${s}`;
+    }
+
+    function renderQuestion() {
+      const q = currentExam[currentIndex];
+      document.getElementById('currentQNum').textContent = currentIndex + 1;
+      document.getElementById('qChapterTag').textContent = q.chapter;
+      document.getElementById('qPageTag').textContent = q.page;
+      document.getElementById('qText').innerHTML = q.q;
+
+      const answeredTotal = Object.keys(userAnswers).length;
+      document.getElementById('answeredCount').textContent = answeredTotal;
+      document.getElementById('progressBar').style.width = `${((currentIndex + 1) / currentExam.length) * 100}%`;
+
+      const container = document.getElementById('optionsContainer');
+      container.innerHTML = '';
+
+      q.shuffledOptions.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn' + (userAnswers[currentIndex] === optText ? ' selected' : '');
+        btn.innerHTML = `
+          <span class="opt-letter">${ARABIC_LETTERS[idx]}</span>
+          <span>${optText}</span>
+        `;
+        btn.onclick = () => selectOption(optText);
+        container.appendChild(btn);
+      });
+
+      document.getElementById('prevBtn').disabled = currentIndex === 0;
+      document.getElementById('nextBtn').textContent =
+        currentIndex === currentExam.length - 1 ? 'مراجعة الأولى ↺' : 'التالي ←';
+
+      updatePaletteHighlight();
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise();
+      }
+    }
+
+    function selectOption(optText) {
+      userAnswers[currentIndex] = optText;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIndex < currentExam.length - 1) {
+        currentIndex++;
+      } else {
+        currentIndex = 0;
+      }
+      renderQuestion();
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById('paletteGrid');
+      grid.innerHTML = '';
+      currentExam.forEach((_, idx) => {
+        const b = document.createElement('button');
+        b.className = 'pal-btn';
+        b.textContent = idx + 1;
+        b.onclick = () => {
+          currentIndex = idx;
+          renderQuestion();
+        };
+        grid.appendChild(b);
+      });
+    }
+
+    function updatePaletteHighlight() {
+      const buttons = document.querySelectorAll('.pal-btn');
+      buttons.forEach((b, idx) => {
+        b.classList.remove('current', 'answered');
+        if (userAnswers[idx] !== undefined) b.classList.add('answered');
+        if (idx === currentIndex) b.classList.add('current');
+      });
+    }
+
+    function confirmSubmit() {
+      const unanswered = currentExam.length - Object.keys(userAnswers).length;
+      if (unanswered > 0) {
+        const ok = confirm(`لديك ${unanswered} سؤال لم تجب عليه بعد (سيُحسب خطأ). هل تريد تسليم الاختبار الآن؟`);
+        if (!ok) return;
+      }
+      submitExam();
+    }
+
+    function submitExam() {
+      clearInterval(timerInterval);
+      document.getElementById('examScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      let correctCount = 0;
+      lastWrongPool = [];
+
+      const reviewContainer = document.getElementById('reviewContainer');
+      reviewContainer.innerHTML = '';
+
+      currentExam.forEach((q, idx) => {
+        const chosen = userAnswers[idx];
+        const isCorrect = chosen === q.correct;
+        if (isCorrect) {
+          correctCount++;
+        } else {
+          lastWrongPool.push(q);
+        }
+
+        const item = document.createElement('div');
+        item.className = `review-item ${isCorrect ? 'is-correct' : 'is-wrong'}`;
+        item.dataset.status = isCorrect ? 'correct' : 'wrong';
+
+        // IMPORTANT: Show solution box ONLY if the answer is WRONG!
+        const solutionHtml = !isCorrect ? `
+          <div class="solution-box">
+            <div class="solution-box-title">💡 طريقة حل السؤال والشرح (${q.page}):</div>
+            <div class="solution-box-body">${q.explanation}</div>
+          </div>
+        ` : '';
+
+        item.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span class="status-badge ${isCorrect ? 'correct' : 'wrong'}">
+              ${isCorrect ? '✓ إجابة صحيحة' : '✗ إجابة خاطئة'}
+            </span>
+            <span class="q-page">${q.chapter} • ${q.page}</span>
+          </div>
+          <div class="review-q">${idx + 1}. ${q.q}</div>
+          <div class="review-ans-row">
+            <strong>إجابتك:</strong>
+            <span style="color:${isCorrect ? 'var(--success)' : 'var(--danger)'};">
+              ${chosen ? chosen : 'لم يتم اختيار إجابة'}
+            </span>
+          </div>
+          ${!isCorrect ? `<div class="review-ans-row"><strong>الإجابة الصحيحة:</strong> <span style="color:var(--success);">${q.correct}</span></div>` : ''}
+          ${solutionHtml}
+        `;
+
+        reviewContainer.appendChild(item);
+      });
+
+      const total = currentExam.length;
+      const pct = Math.round((correctCount / total) * 100);
+      document.getElementById('scorePercent').textContent = `${pct}%`;
+      document.getElementById('scoreFraction').textContent = `${correctCount} / ${total}`;
+
+      let msg = 'أحسنت! أداء ممتاز 🌟';
+      if (pct < 50) msg = 'تحتاج إلى مراجعة إضافية — راجع حلول أخطائك بالأسفل 💪';
+      else if (pct < 75) msg = 'جيد جداً! راجع الأسئلة الخاطئة لترفع درجتك 👍';
+      else if (pct < 90) msg = 'ممتاز جداً! مستوى رائع 🔥';
+
+      document.getElementById('scoreMessage').textContent = msg;
+      document.getElementById('scoreSubtext').textContent =
+        `أجبت بشكل صحيح على ${correctCount} سؤال، وأخطأت في ${total - correctCount} سؤال.`;
+
+      const retryBtn = document.getElementById('retryWrongBtn');
+      if (lastWrongPool.length > 0) {
+        retryBtn.classList.remove('hidden');
+        document.getElementById('wrongCountBtn').textContent = lastWrongPool.length;
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+
+      filterReview('all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (window.MathJax && window.MathJax.typesetPromise) {
+        window.MathJax.typesetPromise();
+      }
+    }
+
+    function filterReview(type) {
+      const items = document.querySelectorAll('.review-item');
+      items.forEach(item => {
+        if (type === 'all') {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.toggle('hidden', item.dataset.status !== type);
+        }
+      });
+    }
+
+    function goHome() {
+      clearInterval(timerInterval);
+      document.getElementById('examScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('homeScreen').classList.remove('hidden');
+      updateSeenStats();
+    }
+  </script>
+</body>
+</html>
